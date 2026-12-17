@@ -31,7 +31,7 @@ Create a Vercel project from the same repository and set its Root Directory to `
 Set this Vercel environment variable for Production (and Preview if you use preview deployments):
 
 ```env
-VITE_API_URL=https://your-render-service.onrender.com
+VITE_API_URL=https://jac-website-dwfg.onrender.com
 ```
 
 Use the Render service's actual origin with no trailing slash. `VITE_API_URL` is embedded in the browser bundle, so it must only contain the public API origin, never a secret. Redeploy Vercel after changing it. `Client/vercel.json` makes direct visits to `/dashboard` load the React SPA.
@@ -41,7 +41,7 @@ Use the Render service's actual origin with no trailing slash. `VITE_API_URL` is
 In Resend, add an `email.received` webhook pointing to:
 
 ```text
-https://your-render-service.onrender.com/api/webhooks/resend
+https://jac-website-dwfg.onrender.com/api/webhooks/resend
 ```
 
 Copy that webhook's signing secret to `RESEND_WEBHOOK_SECRET` on Render. Ensure the sending/reply address is configured to receive replies through Resend.
