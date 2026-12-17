@@ -1,0 +1,202 @@
+:root {
+font-family: "DM Sans", Arial, sans-serif;
+  color: #191a18;
+  background: #fff;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  --blue: #557fa0;
+  --blue-deep: #315c7c;
+  --blue-text-surface: #4d7698;
+  --tan: #c1a28b;
+  --tan-button:#BBA08B;
+  --tan-text: #765941;
+  --cream: #f8f5ef;
+  --ink: #191a18;
+  --muted: #63625e;
+  --type-eyebrow: 18px;
+  --type-display: clamp(44px, 4.2vw, 62px);
+  --type-section-title: clamp(36px, 3.4vw, 48px);
+  --type-card-title: 24px;
+  --type-body: 16px;
+  --type-lead: 20px;
+  --type-form-title: 32px;
+  --type-footer-heading: 28px;
+  --type-footer-column: 20px;
+  --type-footer-link: 17px;
+  --type-button: 16px;
+  --type-label: 16px;
+  --type-small: 14px;
+  --line-heading: 1.08;
+  --line-copy: 1.5;
+}
+
+* {
+box-sizing: border-box;
+}
+
+html {
+scroll-behavior: smooth; overflow-x: clip; scroll-padding-top: 100px;
+}
+
+body {
+margin: 0; min-width: 320px; max-width: 100%; overflow-x: clip; background: #fff;
+}
+
+button {
+font: inherit;
+}
+
+input {
+font: inherit;
+}
+
+textarea {
+font: inherit;
+}
+
+button {
+-webkit-tap-highlight-color: transparent;
+}
+
+button:active { transform: scale(.98); }
+
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+textarea:focus-visible,
+select:focus-visible {
+outline: 3px solid #315c7c;
+outline-offset: 3px;
+}
+
+a {
+-webkit-tap-highlight-color: transparent;
+}
+
+a {
+color: inherit;
+}
+
+a:active { opacity: .72; }
+
+.visually-hidden {
+position: absolute;
+width: 1px;
+height: 1px;
+padding: 0;
+margin: -1px;
+overflow: hidden;
+clip: rect(0, 0, 0, 0);
+white-space: nowrap;
+border: 0;
+}
+
+::selection {
+background: rgba(85, 127, 160, .25);
+}
+
+.page-shell {
+width: min(100% - 9.5rem, 1270px); max-width: 100%; margin-inline: auto;
+}
+
+.section-pad {
+width: min(100% - 9.5rem, 1270px); max-width: 100%; margin-inline: auto;
+}
+
+.section-pad {
+padding-block: 112px;
+}
+
+.button.MuiButton-root {
+min-height: 52px; padding: 0 24px; border-radius: 28px; gap: 7px; font-size: var(--type-button); line-height: 1.2; transition: transform .2s ease, background-color .2s ease, box-shadow .2s ease;
+}
+
+.button.MuiButton-root:hover {
+transform: translateY(-2px); box-shadow: 0 8px 22px rgba(30,32,34,.15);
+}
+
+.button.MuiButton-root:active { transform: translateY(0) scale(.98); }
+.button.MuiButton-root:focus-visible,
+.MuiIconButton-root:focus-visible { outline: 3px solid #315c7c; outline-offset: 3px; }
+
+.button.MuiButton-root .MuiSvgIcon-root {
+font-size: 19px; transition: transform .2s ease;
+}
+
+.button.MuiButton-root:hover .MuiSvgIcon-root {
+transform: translateX(3px);
+}
+
+.button-tan.MuiButton-root {
+color: #fff; background: var(--tan-button);
+}
+
+.button-tan.MuiButton-root:hover {
+color: #fff; background: #6a4e3d;
+}
+
+.button-white.MuiButton-root {
+color: #171917; background: #fff;
+}
+
+.button-white.MuiButton-root:hover {
+background: #f2eee7;
+}
+
+.eyebrow {
+display: block; font-size: var(--type-eyebrow); line-height: 1.2; font-weight: 500; letter-spacing: 0;
+}
+
+@media (max-width: 760px) {
+  :root {
+    --type-eyebrow: 14px;
+    --type-display: clamp(40px, 10vw, 56px);
+    --type-section-title: clamp(30px, 8vw, 38px);
+    --type-card-title: 20px;
+    --type-body: 15px;
+    --type-lead: 16px;
+    --type-form-title: 25px;
+    --type-footer-heading: 28px;
+    --type-footer-column: 20px;
+    --type-footer-link: 17px;
+    --type-button: 15px;
+    --type-label: 14px;
+    --type-small: 13px;
+  }
+}
+
+@media (max-width: 1100px) {
+.page-shell {
+width: min(100% - 64px, 1270px);
+}
+.section-pad {
+width: min(100% - 64px, 1270px);
+}
+}
+
+@media (max-width: 760px) {
+html {
+scroll-padding-top: 76px;
+}
+.page-shell {
+width: calc(100% - 40px);
+}
+.section-pad {
+width: calc(100% - 40px);
+}
+.section-pad {
+padding-block: 76px;
+}
+}
+
+@media (prefers-reduced-motion: reduce) {
+* {
+scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important;
+}
+*::before {
+scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important;
+}
+*::after {
+scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important;
+}
+}

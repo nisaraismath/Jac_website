@@ -1,0 +1,192 @@
+.header {
+isolation: isolate;
+transition: top .22s ease, width .22s ease, box-shadow .22s ease;
+}
+
+.scrolled {
+box-shadow: 0 12px 35px rgba(26, 34, 38, .14) !important;
+}
+
+.header.scrolled:global(.site-header.MuiAppBar-root) { top: 14px; width: min(calc(100% - 72px), 1200px); }
+
+.menuPanel {
+will-change: transform, opacity;
+}
+
+.menuPanel :global(.mobile-nav-tools) { display: none; }
+
+.header:global(.site-header.MuiAppBar-root) {
+top: 40px; left: 50%; transform: translateX(-50%); width: min(calc(100% - 48px), 1268px); height: 96px; border: 1px solid #f0efed; border-radius: 12px; color: var(--ink); background: rgba(255,255,255,.97); z-index: 5;
+}
+
+.header :global(.header-inner) {
+height: 100%; padding: 12px 35px; display: flex; align-items: center; justify-content: space-between; gap: 30px;
+}
+
+.header :global(.header-actions) {
+display: flex; align-items: center; gap: 12px;
+}
+
+.header :global(.region-search) {
+box-sizing: border-box; width: 355px; height: 50px; flex: 0 0 355px; padding-inline: 13px 16px; border: 1px solid #d3d0ca; border-radius: 30px; display: flex; align-items: center; gap: 11px;
+}
+
+.header :global(.region-button.MuiButton-root) {
+color: #333; padding: 5px 4px; gap: 5px; min-width: 44px; min-height: 44px; font-weight: 400;
+}
+
+.header :global(.uae-flag) {
+display: block; width: 22px; height: 22px; flex: 0 0 auto; object-fit: contain;
+}
+
+.header :global(.header-divider) {
+height: 28px; width: 1px; background: #c7c4bd;
+}
+
+.header :global(.region-search input) {
+width: 150px; border: 0; outline: 0; color: var(--ink); background: transparent; font-size: var(--type-small); line-height: 1.4;
+}
+
+.header :global(.region-search input:focus-visible) {
+outline: 2px solid var(--blue); outline-offset: 3px; border-radius: 3px;
+}
+
+.header :global(.region-button:focus-visible),
+.header :global(.menu-trigger:focus-visible),
+.header :global(.header-contact:focus-visible),
+.menuPanel:global(.nav-panel) > :global(button:focus-visible) {
+outline: 3px solid #527ea2; outline-offset: 3px;
+}
+
+.header :global(.menu-trigger.MuiIconButton-root) {
+border: 1px solid #cfcbc4; width: 54px; height: 54px; color: var(--ink);
+}
+
+.header :global(.header-contact.MuiButton-root) {
+min-width: 168px;
+}
+
+.menuPanel:global(.nav-panel) {
+z-index: 9; position: absolute; top: 150px; right: max(calc((100% - 1270px) / 2), 4.75rem); width: min(450px, calc(100% - 40px)); padding: 52px 28px 26px; border-radius: 18px; color: var(--ink); background: #fff; box-shadow: 0 24px 80px rgba(0,0,0,.24);
+}
+
+.menuPanel:global(.nav-panel) > :global(button:not(.nav-close)) {
+width: 100%; min-height: 54px; padding: 12px 5px; border: 0; border-bottom: 1px solid #ebe7e0; display: flex; align-items: center; justify-content: space-between; color: inherit; background: transparent; text-align: left; font-size: var(--type-body); line-height: 1.4; cursor: pointer;
+}
+
+.menuPanel:global(.nav-panel) > :global(button:not(.nav-close):hover) {
+color: var(--blue);
+}
+
+.menuPanel :global(.nav-close.MuiIconButton-root) {
+position: absolute; top: 10px; right: 12px; width: 44px; height: 44px;
+}
+
+@media (max-width: 1100px) {
+.header:global(.site-header.MuiAppBar-root) {
+width: calc(100% - 64px); height: 82px;
+}
+
+.header :global(.header-inner) {
+min-height: 82px; padding-inline: 22px; gap: 12px;
+}
+
+.header :global(.region-search) {
+width: 245px; min-width: 245px; flex: 0 1 245px; height: 46px;
+}
+
+.header :global(.region-search input) {
+width: 92px;
+}
+
+.header :global(.header-contact.MuiButton-root) {
+min-width: 130px;
+}
+}
+
+@media (max-width: 760px) {
+.header:global(.site-header.MuiAppBar-root) {
+top: 14px; width: calc(100% - 28px); height: 69px; border-radius: 13px;
+}
+
+.header.scrolled:global(.site-header.MuiAppBar-root) { top: 7px; width: calc(100% - 20px); }
+
+.header :global(.header-inner) {
+min-height: 69px; padding: 8px 12px;
+}
+
+.header :global(.header-actions) {
+gap: 7px;
+}
+
+.header :global(.region-search) {
+display: none;
+}
+
+.header :global(.menu-trigger.MuiIconButton-root) {
+width: 44px; height: 44px;
+}
+
+.header :global(.header-contact.MuiButton-root) {
+display: none;
+}
+
+.menuPanel:global(.nav-panel) {
+top: 92px; right: 14px; padding-inline: 21px;
+}
+
+.menuPanel :global(.mobile-nav-tools) { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: 8px; margin: 0 0 12px; padding: 6px 10px; border: 1px solid #d3d0ca; border-radius: 28px; }
+.menuPanel :global(.mobile-region.MuiButton-root) { min-width: 44px; min-height: 44px; padding-inline: 4px; gap: 4px; color: var(--ink); white-space: nowrap; }
+.menuPanel :global(.mobile-nav-tools .uae-flag) { width: 20px; height: 20px; object-fit: contain; }
+.menuPanel :global(.mobile-nav-tools input) { width: 100%; min-width: 0; height: 44px; padding: 0 8px; border: 0; outline: 0; background: transparent; font-size: var(--type-small); }
+.menuPanel :global(.mobile-nav-tools input:focus-visible) { outline: 2px solid var(--blue-deep); outline-offset: 0; border-radius: 4px; }
+
+.menuPanel :global(.nav-close.MuiIconButton-root) {
+position: absolute; top: 10px; right: 12px; width: 44px; height: 44px;
+}
+}
+
+@media (min-width: 1101px) and (max-width: 1200px) {
+.header:global(.site-header.MuiAppBar-root) {
+top: 36px; width: min(calc(100% - 9rem), 1268px); height: 76px; border-radius: 13px;
+}
+
+.header :global(.header-inner) {
+min-height: 76px; padding: 8px 28px; gap: 20px;
+}
+
+.header :global(.region-search) {
+width: 282px; height: 42px; min-width: 282px; flex: 0 0 282px; padding-inline: 10px 12px; gap: 8px;
+}
+
+.header :global(.region-search input) {
+width: 120px; font-size: var(--type-small);
+}
+
+.header :global(.region-button.MuiButton-root) {
+font-size: var(--type-small);
+}
+
+.header :global(.menu-trigger.MuiIconButton-root) {
+width: 44px; height: 44px;
+}
+
+.header :global(.header-contact.MuiButton-root) {
+min-width: 134px;
+}
+
+.header :global(.button.MuiButton-root) {
+min-height: 44px; padding-inline: 18px; font-size: var(--type-button);
+}
+}
+
+@media (min-width: 761px) and (max-width: 900px) {
+  .header:global(.site-header.MuiAppBar-root) { width: calc(100% - 32px); height: 74px; }
+  .header.scrolled:global(.site-header.MuiAppBar-root) { width: calc(100% - 32px); top: 10px; }
+  .header :global(.header-inner) { min-height: 74px; padding: 8px 16px; gap: 10px; }
+  .header :global(.header-actions) { gap: 8px; }
+  .header :global(.region-search) { width: 205px; min-width: 205px; flex: 0 0 205px; height: 46px; padding-inline: 8px; gap: 6px; }
+  .header :global(.region-search input) { width: 58px; }
+  .header :global(.menu-trigger.MuiIconButton-root) { width: 44px; height: 44px; }
+  .header :global(.header-contact.MuiButton-root) { min-width: 92px; padding-inline: 12px; }
+}

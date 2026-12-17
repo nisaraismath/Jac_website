@@ -1,0 +1,199 @@
+.root {
+  width: 100%;
+  padding: 80px 65px 112px;
+  background: #fff;
+  color: #111;
+}
+
+.inner {
+  width: min(100%, 1268px);
+  min-width: 0;
+  margin-inline: auto;
+}
+
+.heading {
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  gap: 48px;
+  margin-bottom: 38px;
+}
+
+.eyebrow {
+  margin: 0 0 12px;
+  color: var(--tan-text);
+  font-family: Manrope, Arial, sans-serif;
+  font-size: var(--type-eyebrow);
+  font-weight: 500;
+  line-height: 1.2;
+}
+
+.heading h2 {
+  max-width: 610px;
+  margin: 0;
+  font-size: var(--type-section-title);
+  font-weight: 600;
+  letter-spacing: -.035em;
+  line-height: var(--line-heading);
+}
+
+.intro {
+  max-width: 380px;
+  margin: 0 0 0px;
+  color: #4f4e4c;
+  font-size: var(--type-body);
+  line-height: var(--line-copy);
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: minmax(0, 609px) minmax(0, 1fr);
+  gap: 10px;
+  align-items: stretch;
+}
+
+.featured {
+  min-width: 0;
+}
+
+.featuredImageFrame {
+  width: min(100%, 609px);
+  height: 347px;
+  overflow: hidden;
+  border-radius: 8px;
+}
+
+.featuredImageFrame img {
+  display: block;
+  width: 590px;
+  height: 351px;
+  max-width: none;
+  object-fit: cover;
+  object-position: center 42%;
+  border-radius: 8px;
+}
+
+.featuredCopy {
+  min-height: 120px;
+  width: 100%;
+  max-width: 590px;
+  margin-top: 8px;
+  padding: 17px 18px 15px;
+  border-radius: 8px;
+  background: #f7f3eb;
+}
+
+.featuredCopy > span {
+  color: #625f5a;
+  font-size: var(--type-small);
+}
+
+.featuredCopy h3,
+.relatedArticle h3 {
+  margin: 6px 0 13px;
+  font-size: 20px;
+  font-weight: 600;
+  line-height: 1.35;
+  width: 398px;
+}
+
+.featuredCopy button,
+.relatedArticle button {
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
+  gap: 4px;
+  padding: 0;
+  border: 0;
+  color: var(--tan-text);
+  background: transparent;
+  cursor: pointer;
+  font: inherit;
+  font-size: var(--type-button);
+  line-height: 1.25;
+}
+
+.featuredCopy button svg,
+.relatedArticle button svg {
+  font-size: 14px;
+}
+
+.relatedList {
+  display: grid;
+  grid-template-rows: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.relatedArticle {
+  display: grid;
+  min-width: 0;
+  grid-template-columns: minmax(0, 1.33fr) minmax(0, 1fr);
+  gap: 10px;
+}
+
+.relatedArticle > img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  border-radius: 6px;
+  object-fit: cover;
+}
+
+.relatedText {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 20px 8px 12px 0;
+}
+
+.relatedArticle h3 {
+  margin: 0;
+  font-size: 20px;
+  line-height: 1.35;
+  width: auto;
+  max-width: 100%;
+}
+.relatedArticle button{
+  font-size: var(--type-button);
+  font-family: inherit;
+  width: auto;
+}
+
+@media (min-width: 761px) and (max-width: 1100px) {
+  .root { padding: 64px 32px 84px; }
+  .grid { grid-template-columns: minmax(0, 1.1fr) minmax(0, .9fr); gap: 14px; }
+  .featuredImageFrame { width: 100%; height: clamp(220px, 38vw, 347px); }
+  .featuredImageFrame img { width: 100%; height: 100%; max-width: 100%; margin: 0; }
+  .featuredCopy { width: 100%; max-width: none; }
+  .featuredCopy h3 { width: auto; max-width: 100%; }
+  .relatedList { min-width: 0; }
+  .relatedArticle { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 10px; }
+  .relatedText { min-width: 0; padding: 14px 4px 10px 0; }
+  .relatedArticle h3 { width: auto; font-size: 18px; line-height: 1.35; }
+}
+
+@media (max-width: 760px) {
+  .root { padding: 64px 20px 72px; }
+  .heading { align-items: start; flex-direction: column; gap: 18px; margin-bottom: 25px; }
+  .heading h2 { font-size: var(--type-section-title); }
+  .intro { max-width: 520px; }
+  .grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 10px; }
+  .featured { grid-column: 1 / -1; }
+  .featuredImageFrame { width: 100%; height: clamp(190px, 52vw, 300px); }
+  .featuredImageFrame img { width: 100%; height: 100%; max-width: 100%; margin-left: 0; }
+  .featuredCopy { width: 100%; max-width: none; }
+  .featuredCopy h3 { width: auto; max-width: 100%; }
+  .relatedList { grid-column: 1 / -1; grid-template-rows: repeat(2, 130px); }
+  .relatedText { padding: 12px 5px 8px 0; }
+}
+
+@media (max-width: 420px) {
+  .grid { grid-template-columns: 1fr; }
+  .featured { grid-column: auto; }
+  .relatedList { grid-template-rows: auto; }
+  .relatedArticle { min-height: 112px; border-bottom: 1px solid #ece8e1; }
+  .relatedArticle > img { min-height: 100px; }
+  .relatedText { padding-inline: 0; }
+}

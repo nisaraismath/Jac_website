@@ -1,0 +1,117 @@
+.root {
+position: relative;
+width: 100%;
+padding:0px;
+color: var(--ink);
+background: #fff;
+}
+
+.root:global(.specialists-screen) :global(.section-heading) {
+width: min(calc(100% - 48px), 1268px); margin: 0 auto 40px; display: block; text-align: center;
+}
+
+.root:global(.specialists-screen) :global(.section-heading > div) {
+margin-inline: auto;
+}
+
+.root:global(.specialists-screen) :global(.section-heading .eyebrow) {
+font-family: Manrope, Arial, sans-serif; color: var(--tan-text); font-size: var(--type-eyebrow); line-height: 1.2; font-weight: 500; letter-spacing: 0;
+}
+
+.root:global(.specialists-screen) :global(.section-heading h2) {
+max-width: 600px; margin: 12px auto 0; font-size: var(--type-section-title); line-height: var(--line-heading);
+}
+
+.root :global(.specialists-panel) {
+width: min(calc(100% - 48px), 1268px); margin: 0 auto; padding: 34px 42px 35px; border-radius: 12px; color: #fff; background: var(--blue-text-surface);
+}
+
+.root :global(.doctor-grid) {
+display: flex; align-items: stretch; gap: 16px; overflow-x: auto; overflow-y: hidden; scroll-snap-type: x mandatory; scrollbar-width: none; overscroll-behavior-inline: contain;
+}
+
+.root :global(.doctor-grid::-webkit-scrollbar) { display: none; }
+
+.root :global(.doctor-card) {
+flex: 0 0 calc((100% - 32px) / 3); scroll-snap-align: start;
+}
+
+.root :global(.doctor-card) {
+min-width: 0; padding: 9px 9px 20px; border-radius: 10px; color: var(--ink); background: #fff;
+}
+
+.root :global(.doctor-card img) {
+display: block; width: 100%; height: 304px; object-fit: cover; object-position: center 32%; border-radius: 8px;
+}
+
+.root :global(.doctor-card h3) {
+margin: 21px 2px 5px; font-size: 20px; line-height: 1.3; font-weight: 600;
+}
+
+.root :global(.doctor-card p) {
+min-height: 48px; margin: 0 2px; color: #4d4d4a; font-size: var(--type-body); line-height: var(--line-copy);
+}
+
+.root :global(.section-center) {
+display: flex; justify-content: center; margin-top: 36px;
+}
+
+.root :global(.specialist-controls) { display: flex; justify-content: flex-end; gap: 10px; margin-top: 18px; }
+.root :global(.specialist-controls .MuiIconButton-root) { width: 44px; height: 44px; color: var(--blue-text-surface); border: 1px solid var(--blue-text-surface); }
+.root :global(.specialist-controls .MuiIconButton-root:hover) { color: #fff; background: var(--blue-text-surface); }
+.root :global(.specialist-controls .MuiIconButton-root.Mui-disabled) { color: #9aaebd; border-color: #cbd6df; }
+.root :global(.doctor-grid:focus-visible) { outline: 3px solid #527ea2; outline-offset: 4px; }
+
+@media (max-width: 1100px) {
+.root :global(.specialists-panel) {
+padding-inline: 28px;
+}
+
+.root :global(.doctor-grid) {
+gap: 13px;
+}
+
+.root :global(.doctor-card) { flex-basis: calc((100% - 26px) / 3); }
+}
+
+@media (max-width: 760px) {
+.root {
+padding-top: 60px;
+}
+
+.root:global(.specialists-screen) :global(.section-heading) {
+margin-bottom: 32px;
+}
+
+.root:global(.specialists-screen) :global(.section-heading h2) {
+font-size: var(--type-section-title);
+}
+
+.root :global(.specialists-panel) {
+padding: 18px;
+}
+
+.root :global(.doctor-grid) {
+gap: 13px; margin-right: -18px; padding-right: 18px;
+}
+
+.root :global(.doctor-card) { flex-basis: 88%; }
+
+.root :global(.doctor-card img) {
+height: 340px;
+}
+
+.root :global(.doctor-card h3) {
+margin-top: 16px; font-size: var(--type-card-title);
+}
+
+.root :global(.doctor-card p) {
+min-height: auto; font-size: var(--type-body); line-height: var(--line-copy);
+}
+
+.root :global(.section-center) {
+margin-top: 25px;
+}
+
+.root :global(.specialist-controls) { justify-content: flex-start; }
+}

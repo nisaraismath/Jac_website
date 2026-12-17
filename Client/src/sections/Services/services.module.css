@@ -1,0 +1,190 @@
+.root {
+position: relative;
+}
+
+.root :global(.service-viewport) {
+overscroll-behavior-inline: contain;
+}
+
+.root:global(.services-section) {
+width: min(100%, 1440px); height: 860px; margin: 130px auto 0; padding: 30px 0 0 86px; border-radius: 2px; background: var(--blue-text-surface); overflow: hidden;
+}
+
+.root:global(.services-section) :global(.section-heading) {
+width: 100%; margin-bottom: 56px;
+}
+
+.root:global(.services-section) :global(.section-heading h2) {
+max-width: 620px; font-size: var(--type-section-title); line-height: var(--line-heading);
+}
+
+.root:global(.services-section) :global(.section-heading .eyebrow) {
+font-family: Manrope, Arial, sans-serif; font-size: var(--type-eyebrow); line-height: 1.2; font-weight: 500; letter-spacing: 0; text-transform: uppercase; color:#fff;
+}
+
+.root :global(.explore-button.MuiButton-root) {
+min-width: 200px;
+}
+
+.root :global(.service-viewport) {
+width: 1170px; height: 489px; display: grid; grid-auto-flow: column; grid-auto-columns: 367px; gap: 5px; overflow-x: auto; overflow-y: hidden; padding: 0; scroll-snap-type: x mandatory; scrollbar-width: none; overscroll-behavior-inline: contain;
+}
+
+.root :global(.service-viewport::-webkit-scrollbar) {
+display: none;
+}
+
+.root :global(.service-card) {
+scroll-snap-align: start; width: 360px; height: 465px; min-width: 0; padding: 10px; display: flex; flex-direction: column; gap: 12px; border-radius: 10px; background: #f5f0e7; color: var(--ink); transition: background-color .2s ease;
+}
+
+.root :global(.service-card:hover) {
+background: var(--tan);
+}
+
+.root :global(.service-photo) {
+width: 341px; height: 225px; position: relative; border-radius: 10px; overflow: hidden; background: #ded6ce;
+}
+
+.root :global(.service-photo img) {
+display: block; width: 100%; height: 100%; object-fit: cover; transition: transform .45s ease;
+}
+
+.root :global(.service-card:hover .service-photo img) {
+transform: scale(1.045); filter: brightness(.82);
+}
+
+/* .root :global(.service-hover-icon) {
+position: absolute; top: 50%; left: 50%; width: 64px; height: 64px; transform: translate(-50%, -50%); border-radius: 12px; display: grid; place-items: center; color: #fff; background: rgba(65, 87, 81, .72); opacity: 0; transition: opacity .2s ease; pointer-events: none;
+} */
+/* 
+.root :global(.service-hover-icon svg) {
+font-size: 40px;
+} */
+
+.root :global(.service-card:hover .service-hover-icon) {
+opacity: 1;
+}
+
+.root :global(.service-card-copy) {
+width: 341px; height: 225px; min-height: 225px; padding: 22px 5px 0; position: relative; display: flex; flex-direction: column; align-items: center; text-align: center; border-radius: 10px; background: #fff;
+}
+
+.root :global(.service-card h3) {
+width: 100%; height: 28px; margin: 0; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; font-size: var(--type-card-title); line-height: 1.15; font-weight: 700; letter-spacing: 0; text-align: center;
+}
+
+.root :global(.service-card p) {
+position: absolute; top: 55px; left: 5px; width: 332px; height: 69px; margin: 0; color: #4d4d4a; font-family: Manrope, Arial, sans-serif; font-size: var(--type-body); line-height: 1.35; font-weight: 500; text-align: center;
+}
+
+.root :global(.service-card .button) {
+position: absolute; top: 140px; left: 100px; width: 150px; height: 50px; min-height: 50px; padding-inline: 0; border-radius: 100px;
+}
+.root :global(.button-white.explore-button) {
+    position: absolute; top: 23px; left:880px; width: 175px; height: 55px; min-height: 55px; padding-inline: 0; border-radius: 100px;
+}
+
+.root :global(.carousel-controls) {
+display: flex; gap: 10px; margin-top: 40px;
+}
+
+.root :global(.carousel-controls .MuiIconButton-root) {
+width: 48px; height: 48px; color: #fff; border: 1px solid rgba(255,255,255,.8);border-radius: 33%;
+}
+
+.root :global(.carousel-controls .MuiIconButton-root:hover) {
+background: rgba(255,255,255,.16);
+}
+
+.root :global(.carousel-controls .MuiIconButton-root.Mui-disabled) {
+color: rgba(255,255,255,.62); background: rgba(255,255,255,.18); border-color: transparent;
+}
+
+@media (max-width: 1100px) {
+.root:global(.services-section) {
+width: 100%; height: auto; min-height: 901px; margin-top: 112px; padding: 72px 32px;
+}
+
+.root:global(.services-section) :global(.section-heading) { flex-wrap: wrap; gap: 20px; }
+.root :global(.button-white.explore-button) { position: static; width: auto; min-width: 0; min-height: 48px; padding-inline: 22px; }
+
+.root :global(.service-viewport) {
+width: 100%; height: auto; grid-auto-columns: calc((100% - 36px) / 3); gap: 18px; overflow-y: visible; padding: 2px 2px 12px;
+}
+
+.root :global(.service-card) {
+width: auto; height: auto; padding: 12px;
+}
+
+.root :global(.service-photo) {
+width: 100%; height: 185px;
+}
+
+.root :global(.service-card-copy) {
+width: 100%; height: auto; min-height: 205px; padding: 19px 12px 10px; position: static; border-radius: 0;
+}
+
+.root :global(.service-card h3) {
+height: auto; font-size: var(--type-card-title); line-height: 1.25; letter-spacing: -.025em;
+}
+
+.root :global(.service-card p) {
+width: auto; height: auto; position: static; margin: 0 0 17px; font-size: var(--type-body); line-height: var(--line-copy); flex: 1;
+}
+
+.root :global(.service-card .button) {
+position: static; width: auto; height: auto; min-height: 44px; padding-inline: 22px; border-radius: 28px;
+}
+
+.root :global(.service-photo) {
+height: 185px;
+}
+}
+
+@media (max-width: 760px) {
+.root:global(.services-section) {
+padding: 60px 20px 76px;
+}
+
+.root :global(.explore-button.MuiButton-root) {
+min-height: 45px;
+}
+
+.root :global(.service-viewport) {
+grid-auto-columns: 82%; gap: 13px; margin-right: -20px; padding-right: 20px;
+}
+
+.root :global(.service-card) {
+padding: 9px;
+}
+
+.root :global(.service-photo) {
+width: 100%; height: 205px;
+}
+
+.root :global(.service-card-copy) {
+width: 100%; min-height: 190px; padding: 16px 10px 9px;
+}
+
+.root:global(.services-section) :global(.section-heading) {
+margin-bottom: 30px;
+}
+
+.root :global(.service-card h3) {
+height: auto; font-size: var(--type-card-title);
+}
+
+.root :global(.service-card p) {
+font-size: var(--type-body); line-height: var(--line-copy);
+}
+
+.root :global(.carousel-controls) {
+margin-top: 15px;
+}
+
+.root :global(.carousel-controls .MuiIconButton-root) {
+width: 44px; height: 44px;
+}
+}
+

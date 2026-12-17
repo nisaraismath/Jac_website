@@ -1,0 +1,37 @@
+.heading {
+position: relative;
+}
+
+.heading:global(.section-heading) {
+display: flex; align-items: end; justify-content: space-between; gap: 30px; margin-bottom: 48px;
+}
+
+.heading:global(.section-heading) :global(h2) {
+margin: 12px 0 0; max-width: 760px; color: var(--ink); font-size: var(--type-section-title); line-height: var(--line-heading); font-weight: 500; letter-spacing: -.04em; text-wrap: balance;
+}
+
+.heading:global(.section-heading.light) :global(h2) {
+color: #fff;
+}
+
+.heading:global(.section-heading.light) :global(.eyebrow) {
+color: rgba(255,255,255,.9);
+}
+
+.heading:global(.section-heading) > :global(.button) {
+margin-top: 0;
+}
+
+@media (max-width: 760px) {
+.heading:global(.section-heading) {
+display: block; margin-bottom: 30px;
+}
+
+.heading:global(.section-heading) :global(h2) {
+max-width: 600px; margin-top: 9px; font-size: var(--type-section-title);
+}
+
+.heading:global(.section-heading) > :global(.button) {
+margin-top: 19px;
+}
+}

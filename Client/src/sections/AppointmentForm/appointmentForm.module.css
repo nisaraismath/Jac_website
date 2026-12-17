@@ -1,0 +1,261 @@
+.root {
+  position: relative;
+}
+
+.root:global(.appointment-section) {
+  width: 100%;
+  max-width: none;
+  padding: 0 38px 96px;
+}
+
+.root :global(.appointment-shell) {
+  width: min(1180px, 100%);
+  height: 800px;
+  margin-inline: auto;
+  padding: 32px 52px 64px;
+  display: grid;
+  grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr);
+  align-items: start;
+  gap: 60px;
+  border-radius: 24px;
+  color: #fff;
+  background: linear-gradient(110deg, #80624f 0%, #557a98 50%, #4d7698 100%);
+}
+
+.root :global(.appointment-form-column > h2) {
+  margin: 9px 0 48px;
+  color: #fff;
+  font-size: 40px;
+  line-height: .98;
+  letter-spacing: -.035em;
+  font-weight: 500;
+}
+
+.root :global(.appointment-form) {
+  width: min(670px, 100%);
+  min-height: 550px;
+  height: auto;
+  max-width: 850px;
+  padding: 30px;
+  border-radius: 20px;
+  color: var(--ink);
+  background: #fff;
+  margin-top: -30px;
+  
+}
+
+.root :global(.appointment-form h3) {
+  margin: 0 0 4px;
+  font-size: var(--type-form-title);
+  line-height: 1.1;
+  letter-spacing: -.035em;
+  font-weight: 600;
+}
+
+.root :global(.appointment-form > p:not(.form-error):not(.form-success)) {
+  margin: 0 0 43px;
+  color: #41403e;
+  line-height: var(--line-copy);
+}
+
+.root :global(.form-grid) {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 8px 10px;
+  margin-top: -25px;
+}
+
+.root :global(.form-field) {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.root :global(.form-field > label) {
+  color: #151515;
+  font-size: var(--type-label);
+  line-height: 1.35;
+}
+
+.root :global(.appointment-form .MuiInputBase-root) {
+  min-height: 40px;
+  border-radius: 40px;
+  color: #1e201d;
+  background: #faf8f4;
+  font-size: 13px;
+}
+
+.root :global(.appointment-form .MuiOutlinedInput-notchedOutline) {
+  border: 1px solid transparent;
+}
+
+.root :global(.appointment-form .Mui-focused .MuiOutlinedInput-notchedOutline) {
+  border-color: var(--blue);
+}
+
+.root :global(.appointment-form .MuiInputBase-input) {
+  padding: 10px 10px;
+}
+
+.root :global(.appointment-form .MuiSelect-select) {
+  padding: 19px;
+  color: #625f5a;
+}
+
+.root :global(.appointment-form .MuiInputBase-input::placeholder) { color: #625f5a; opacity: 1; }
+
+.root :global(.appointment-form .MuiSelect-icon) {
+  right: 14px;
+  color: #765941;
+}
+
+.root :global(.appointment-form .message-field) {
+  grid-column: 1 / -1;
+}
+.root :global(.appointment-form .email-field) { grid-column: 1 / -1; }
+
+.root :global(.consent-field .MuiFormControlLabel-root) { margin: 0; align-items: flex-start; }
+.root :global(.consent-field .MuiFormControlLabel-label) { padding-top: 9px; color: #41403e; font-size: var(--type-small); line-height: 1.45; }
+.root :global(.consent-field .MuiCheckbox-root) { min-width: 44px; min-height: 44px; color: var(--blue-deep); }
+.root :global(.consent-error) { display: block; margin: 2px 0 0 44px; color: #b42318; font-size: 13px; }
+
+.root :global(.appointment-form .message-field .MuiInputBase-root) {
+  min-height: 82px;
+  align-items: stretch;
+  padding: 0 12px;
+  border-radius: 20px;
+}
+
+.root :global(.appointment-form .message-field textarea) {
+  height: 52px;
+  resize: vertical;
+  overflow: auto;
+}
+
+.root :global(.message-counter) {
+  align-self: flex-end;
+  margin-top: -6px;
+  color: #5c5a56;
+  font-size: 12px;
+  line-height: 1;
+}
+
+.root :global(.form-error) {
+  margin: 14px 0 0;
+  color: #b42318;
+  font-size: 14px;
+}
+
+.root :global(.form-success) {
+  margin: 12px 0 0;
+  color: #29734c;
+  font-size: 14px;
+}
+
+.root :global(.submit-button.MuiButton-root) {
+  width: 100%;
+  min-height: 48px;
+  margin-top: 22px;
+  border-radius: 35px;
+  font-size: var(--type-button);
+  font-weight: 400;
+}
+
+.root :global(.appointment-visual) {
+  min-width: 0;
+  height: 680px;
+  align-self: start;
+  margin-top: 13px;
+}
+
+.root :global(.appointment-marquee) {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  border-radius: 9px;
+  -webkit-mask-image: linear-gradient(to bottom, transparent, #000 7%, #000 93%, transparent);
+  mask-image: linear-gradient(to bottom, transparent, #000 7%, #000 93%, transparent);
+}
+
+.root :global(.appointment-marquee-track) {
+  display: flex;
+  flex-direction: column;
+  animation: appointment-video-scroll 42s linear infinite;
+  will-change: transform;
+}
+
+.root :global(.appointment-marquee-group) {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  padding-bottom: 18px;
+}
+
+.root :global(.appointment-marquee-group video) {
+  width: 100%;
+  height: 516px;
+  flex: 0 0 300px;
+  border-radius: 6px;
+  object-fit: cover;
+}
+
+@keyframes appointment-video-scroll {
+  to { transform: translateY(-50%); }
+}
+
+.root :global(.appointment-marquee:hover .appointment-marquee-track) {
+  animation-play-state: paused;
+}
+
+@media (max-width: 1200px) {
+  .root:global(.appointment-section) { padding-inline: 24px; }
+  .root :global(.appointment-shell) {
+    width: 100%;
+    height: auto;
+    min-height: auto;
+    padding: 42px;
+    grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr);
+    gap: 34px;
+  }
+  .root :global(.appointment-form) { width: 100%; max-width: none; padding: 30px; }
+  .root :global(.appointment-form h3) { font-size: var(--type-form-title); }
+  .root :global(.appointment-form > p:not(.form-error):not(.form-success)) { font-size: var(--type-lead); margin-bottom: 28px; }
+  .root :global(.appointment-visual) { height: min(72vh, 680px); min-height: 460px; }
+  .root :global(.appointment-marquee-group video) { height: 260px; flex-basis: 260px; }
+}
+
+@media (min-width: 761px) and (max-width: 900px) {
+  .root :global(.appointment-shell) { grid-template-columns: minmax(0, 1fr); gap: 28px; padding: 34px; }
+  .root :global(.appointment-form-column),
+  .root :global(.appointment-form) { width: 100%; max-width: none; }
+  .root :global(.appointment-form-column > h2) { margin-bottom: 30px; }
+  .root :global(.appointment-visual) { height: 380px; min-height: 0; margin-top: 0; }
+}
+
+@media (max-width: 760px) {
+  .root:global(.appointment-section) { padding: 0 12px 48px; }
+  .root :global(.appointment-shell) {
+    width: 100%;
+    padding: 30px 16px 20px;
+    grid-template-columns: 1fr;
+    gap: 24px;
+    border-radius: 16px;
+  }
+  .root :global(.appointment-form-column > h2) { margin: 0 0 24px; font-size: clamp(42px, 11vw, 58px); }
+  .root :global(.appointment-form) { padding: 24px 18px; border-radius: 17px; }
+  .root :global(.appointment-form h3) { font-size: var(--type-form-title); }
+  .root :global(.appointment-form > p:not(.form-error):not(.form-success)) { margin-bottom: 25px; font-size: var(--type-lead); }
+  .root :global(.form-grid) { grid-template-columns: 1fr; gap: 17px; }
+  .root :global(.form-field > label) { font-size: var(--type-label); }
+  .root :global(.appointment-form .MuiInputBase-root) { min-height: 52px; font-size: var(--type-body); }
+  .root :global(.appointment-form .message-field) { grid-column: auto; }
+  .root :global(.submit-button.MuiButton-root) { min-height: 54px; margin-top: 25px; font-size: var(--type-button); }
+  .root :global(.appointment-visual) { height: min(62vh, 460px); min-height: 340px; margin-top: 0; }
+  .root :global(.appointment-marquee-group video) { height: 220px; flex-basis: 220px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .root :global(.appointment-marquee) { overflow-y: auto; }
+  .root :global(.appointment-marquee-track) { animation: none; }
+}

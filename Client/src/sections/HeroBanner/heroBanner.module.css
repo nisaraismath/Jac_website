@@ -1,0 +1,161 @@
+.root {
+isolation: isolate;
+}
+
+.root:global(.hero) {
+width: min(100%, 1440px); height: 600px; min-height: 898px; margin: 0 auto; position: relative; display: flex; align-items: stretch; overflow: hidden; color: #fff; background: #4e4944;
+}
+
+.root :global(.hero-photo) {
+position: absolute; left: -20.67px; width: calc(10% + 1159.3318px); height: calc(100% + -22px);
+}
+
+.root :global(.hero-shade) {
+position: absolute; right: 0; bottom: 0; left: 0; height: 657px;
+}
+
+.root :global(.hero-photo) {
+background: url('/assets/woman-wellness.png') center 44% / calc(100% - 4px) calc(100% - 4px) no-repeat;
+}
+
+.root :global(.hero-shade) {
+background: linear-gradient(180deg, rgba(0, 0, 0, 0) 0%, #000 100%);
+}
+
+.root :global(.hero-content) {
+z-index: 1; position: absolute; bottom: 150px; left: calc((min(100vw, 1440px) - 1200px) / 2); width: 1135px; height: 162px; border-radius: 100px; display: grid; grid-template-columns: .98fr .86fr; align-items: end; gap: clamp(72px, 7.2vw, 104px); margin: 0; font-weight: 400; line-height: 100%; color: #fff; letter-spacing: 0%; font-size: var(--type-body); font-family: 'manrope', sans-serif;
+}
+
+.root :global(.hero-content h1) {
+max-width: 580px; margin: 0; font-size: var(--type-display); line-height: 1.04; letter-spacing: -.045em; font-weight: 500; text-wrap: balance; text-shadow: 0 2px 5px rgba(0,0,0,.32);
+}
+
+.root :global(.hero-copy) {
+max-width: 545px; padding-bottom: 3px;
+}
+
+.root :global(.hero-copy p) {
+max-width: 500px; font-size: 18px; line-height: var(--line-copy); margin: 0 0 24px; color: #fff; text-shadow: 0 1px 3px rgba(0,0,0,.45);
+}
+
+.root :global(.hero-links) {
+display: flex; align-items: center; flex-wrap: wrap; gap: 28px;
+}
+
+.root :global(.hero-links .button) {
+min-height: 52px; padding-inline: 24px; font-size: var(--type-button);
+}
+
+.root :global(.text-link) {
+display: inline-flex; gap: 8px; align-items: center; color: white; background: transparent; border: 0; cursor: pointer; font-weight: 600; min-height: 44px;
+}
+
+.root :global(.text-link svg) {
+transition: transform .2s ease;
+}
+
+.root :global(.text-link:hover svg) {
+transform: translateX(4px);
+}
+
+@media (max-width: 1100px) {
+.root:global(.hero) {
+width: calc(100% - 8px); height: calc(100svh - 8px); min-height: max(680px, calc(100svh - 8px)); margin: 4px auto 0;
+}
+
+.root :global(.hero-content) {
+position: relative; inset: auto; transform: none; width: min(calc(100% - 64px), 1248px); height: auto; min-height: 162px; margin: auto auto 112px; gap: 35px;
+}
+}
+
+@media (max-width: 760px) {
+.root:global(.hero) {
+height: auto; min-height: max(690px, 100svh); border-radius: 13px;
+}
+
+.root :global(.hero-photo) {
+top: 0; left: 0; width: 100%; height: 100%; background-position: 61% center;
+}
+
+.root :global(.hero-shade) {
+height: 100%; background: linear-gradient(0deg, rgba(0,0,0,.82) 2%, rgba(0,0,0,.36) 60%, rgba(0,0,0,.12) 100%);
+}
+
+.root :global(.hero-content) {
+display: block; width: calc(100% - 40px); min-height: 0; margin: auto auto 100px;
+}
+
+.root :global(.hero-content h1) {
+max-width: 490px; font-size: var(--type-display);
+}
+
+.root :global(.desktop-break) {
+display: none;
+}
+
+.root :global(.hero-copy) {
+margin-top: 18px;
+}
+
+.root :global(.hero-copy p) {
+max-width: 510px; margin-bottom: 20px; font-size: var(--type-body); line-height: var(--line-copy);
+}
+
+.root :global(.hero-links) {
+gap: 11px 20px;
+}
+
+.root :global(.hero-links .button) {
+min-height: 47px; padding-inline: 18px; font-size: var(--type-button);
+}
+
+.root :global(.text-link) {
+font-size: var(--type-button);
+}
+
+}
+
+@media (max-width: 390px) {
+.root :global(.hero-links) {
+align-items: flex-start; flex-direction: column;
+}
+
+.root :global(.hero-content) {
+margin-bottom: 112px;
+}
+
+}
+
+@media (min-width: 1101px) and (max-width: 1200px) {
+.root:global(.hero) {
+width: calc(100% - 8px); height: calc(100svh - 8px); min-height: max(680px, calc(100svh - 8px)); margin: 4px auto 0;
+}
+
+.root :global(.hero-photo) {
+width: calc(100% + 107.3318px); height: calc(100% + 42px);
+}
+
+.root :global(.hero-content) {
+position: relative; inset: auto; width: calc(100% - 136px); height: auto; min-height: 162px; margin: auto auto clamp(84px, 7.8vw, 112px); gap: clamp(72px, 7.2vw, 104px);
+}
+
+.root :global(.hero-content h1) {
+font-size: var(--type-display);
+}
+
+.root :global(.hero-copy p) {
+font-size: var(--type-body); line-height: var(--line-copy); margin-bottom: 22px;
+}
+
+.root :global(.hero-links) {
+gap: 18px;
+}
+
+.root :global(.hero-links .button) {
+min-height: 44px; padding-inline: 16px; font-size: var(--type-button);
+}
+
+.root :global(.text-link) {
+font-size: var(--type-button);
+}
+}
