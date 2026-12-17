@@ -2,7 +2,6 @@ import cors from 'cors';
 import express, { type ErrorRequestHandler } from 'express';
 import apiRoutes from './routes/api.routes.js';
 import { HttpError } from './errors/HttpError.js';
-
 const app = express();
 app.use(cors({ origin: (process.env.CLIENT_ORIGIN ?? 'http://localhost:5173').split(',').map((value) => value.trim()) }));
 // Capture the raw body before express.json so Resend signatures can be verified.
