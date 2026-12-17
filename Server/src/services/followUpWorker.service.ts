@@ -23,8 +23,9 @@ export async function processFollowUps() {
         skipLocked: true,
       });
       if (!lead) return null;
-      await lead.update({ follow_up_status: 'sending', follow_up_claimed_at: new Date() }, { transaction });
-      return { id: lead.id, name: lead.name, email: lead.email };
+      await lead.update({ follow_up_status: 'sending', follow_up_claimed_at: new Date(), follow_up_attempts: lead.follow_up_attempts + 1 }, { transaction });
+      await addActivity(lead.id, 'follow_up_attempt_started', `Follow-up delivery attempt ${lead.follow_up_attempts + 1} started.`, transaction);
+      return { id: lead.id, name: lead.name, email: lead.email, attempt: lead.follow_up_attempts + 1 };
     });
     if (!dueLead) return;
 
@@ -40,10 +41,21 @@ export async function processFollowUps() {
       });
     } catch (error) {
       await sequelize.transaction(async (transaction) => {
-        await Lead.update({ follow_up_status: 'failed', engagement_status: 'failed', follow_up_due_at: null, follow_up_claimed_at: null }, {
+        const willRetry = dueLead.attempt < 3;
+        const retryAt = new Date(Date.now() + 5 * 60 * 1000 * dueLead.attempt);
+        await Lead.update({
+          follow_up_status: willRetry ? 'pending' : 'failed',
+          engagement_status: willRetry ? 'initial_email_sent' : 'failed',
+          follow_up_due_at: willRetry ? retryAt : null,
+          follow_up_claimed_at: null,
+        }, {
           where: { id: dueLead.id }, transaction,
         });
-        await addActivity(dueLead.id, 'follow_up_failed', error instanceof Error ? error.message : 'Follow-up email failed.', transaction);
+        await addActivity(dueLead.id, willRetry ? 'follow_up_retry_scheduled' : 'follow_up_failed',
+          willRetry
+            ? `Follow-up attempt ${dueLead.attempt} failed; retry scheduled for ${retryAt.toISOString()}. ${error instanceof Error ? error.message : 'Follow-up email failed.'}`
+            : `Follow-up failed after ${dueLead.attempt} attempts. ${error instanceof Error ? error.message : 'Follow-up email failed.'}`,
+          transaction);
       });
     }
   } finally { isRunning = false; }

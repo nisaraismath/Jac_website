@@ -45,7 +45,7 @@ export async function handleResendWebhook(rawBody: Buffer, headers: IncomingHttp
   if (!result.lead || result.duplicate) return { received: true, matched: false, duplicate: result.duplicate };
 
   try {
-    await sendThankYouEmail(result.lead);
+    await sendThankYouEmail(result.lead, eventId);
     await markThankYou(result.lead.id, 'sent', 'Thank-you reply sent.');
   } catch (error) {
     await markThankYou(result.lead.id, 'failed', error instanceof Error ? error.message : 'Thank-you email failed.');

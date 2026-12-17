@@ -1,4 +1,4 @@
-import { createLead, markInitialEmailFailed, markInitialEmailSent, type LeadInput } from '../models/lead.model.js';
+import { claimInitialEmail, createLead, markInitialEmailFailed, markInitialEmailSent, type LeadInput } from '../models/lead.model.js';
 import { getSentEmailMessageId, sendInitialEmail } from './email.service.js';
 import { HttpError } from '../errors/HttpError.js';
 
@@ -19,23 +19,38 @@ function validateLead(input: Partial<LeadInput>): LeadInput {
   return { name, phone, email, need, location, message, consent: true };
 }
 
-export async function submitLead(untrustedInput: Partial<LeadInput>) {
+export async function submitLead(untrustedInput: Partial<LeadInput>, idempotencyKey: string) {
   const lead = validateLead(untrustedInput);
-  let leadId: string;
-  try { leadId = await createLead(lead); }
+  if (!/^[\w-]{16,128}$/.test(idempotencyKey)) throw new HttpError(400, 'A valid submission idempotency key is required.');
+  let saved: Awaited<ReturnType<typeof createLead>>;
+  try { saved = await createLead(lead, idempotencyKey); }
   catch (error) { console.error('Lead save failed:', error); throw new HttpError(503, 'We could not save your request. Please try again.'); }
 
+  const leadId = String(saved.id);
+  const claimed = await claimInitialEmail(leadId);
+  if (!claimed) {
+    // A duplicate request with the same key never creates another lead or sends
+    // a second initial email. A previously failed delivery can be retried safely.
+    if (saved.initialEmailSent || saved.status === 'initial_email_sent' || saved.status === 'follow_up_sent' || saved.status === 'reply_received') {
+      return { leadId, duplicate: true };
+    }
+    if (saved.status === 'initial_email_sending' || saved.status === 'initial_email_pending') {
+      return { leadId, duplicate: true };
+    }
+    throw new HttpError(502, 'Your request is saved, but email delivery failed. Retry the same submission or contact the clinic.');
+  }
+
   try {
-    const emailId = await sendInitialEmail(lead);
+    const emailId = await sendInitialEmail({ id: leadId, ...saved.contact });
     const messageId = await getSentEmailMessageId(emailId).catch(() => null);
     await markInitialEmailSent(leadId, emailId, messageId);
-    return leadId;
+    return { leadId, duplicate: false };
   } catch (error) {
     const detail = error instanceof Error ? error.message : 'Email send failed.';
     await markInitialEmailFailed(leadId, detail);
     // Keep provider/configuration details in the backend logs for local diagnosis;
     // the API response remains safe to show to the patient.
     console.error(`Initial appointment email failed for lead ${leadId}:`, detail);
-    throw new HttpError(502, 'Your request was saved, but we could not send the email. Please contact the clinic or try again.');
+    throw new HttpError(502, 'Your request was saved, but we could not send the email. Please retry the same submission or contact the clinic.');
   }
 }

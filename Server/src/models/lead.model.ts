@@ -15,6 +15,7 @@ export interface LeadInput {
 
 interface LeadAttributes extends LeadInput {
   id: string; 
+  idempotency_key: string | null;
   engagement_status: string; 
   initial_email_id: string | null; 
   initial_message_id: string | null;
@@ -22,6 +23,7 @@ interface LeadAttributes extends LeadInput {
   follow_up_due_at: Date | null; 
   follow_up_status: string;
   follow_up_claimed_at: Date | null; 
+  follow_up_attempts: number;
   replied_at: Date | null; 
   thank_you_status: string;
   created_at: Date; updated_at: Date;
@@ -29,10 +31,11 @@ interface LeadAttributes extends LeadInput {
 
 type LeadCreationAttributes = Optional<LeadAttributes,
   'id' | 'message' | 'engagement_status' | 'initial_email_id' | 'initial_message_id' | 'initial_email_sent_at' |
-  'follow_up_due_at' | 'follow_up_status' | 'follow_up_claimed_at' | 'replied_at' | 'thank_you_status' | 'created_at' | 'updated_at'>;
+  'idempotency_key' | 'follow_up_due_at' | 'follow_up_status' | 'follow_up_claimed_at' | 'follow_up_attempts' | 'replied_at' | 'thank_you_status' | 'created_at' | 'updated_at'>;
 
 export class Lead extends Model<LeadAttributes, LeadCreationAttributes> implements LeadAttributes {
   declare id: string; 
+  declare idempotency_key: string | null;
   declare name: string; 
   declare phone: string; 
   declare email: string; 
@@ -47,6 +50,7 @@ export class Lead extends Model<LeadAttributes, LeadCreationAttributes> implemen
   declare follow_up_due_at: Date | null; 
   declare follow_up_status: string; 
   declare follow_up_claimed_at: Date | null;
+  declare follow_up_attempts: number;
   declare replied_at: Date | null; 
   declare thank_you_status: string; 
   declare created_at: Date; 
@@ -59,6 +63,7 @@ Lead.init({
     autoIncrement: true, 
     primaryKey: true 
   },
+  idempotency_key: { type: DataTypes.STRING(128), allowNull: true, unique: true },
   name: { 
     type: DataTypes.STRING(150), 
     allowNull: false 
@@ -119,6 +124,7 @@ Lead.init({
      type: DataTypes.DATE, 
      allowNull: true 
     }, 
+  follow_up_attempts: { type: DataTypes.INTEGER, allowNull: false, defaultValue: 0 },
   replied_at: {
      type: DataTypes.DATE, 
      allowNull: true 
@@ -144,11 +150,36 @@ Lead.init({
   ],
 });
 
-export async function createLead(input: LeadInput) {
+export async function createLead(input: LeadInput, idempotencyKey: string) {
   return sequelize.transaction(async (transaction) => {
-    const lead = await Lead.create(input, { transaction });
+    // Serialize identical requests briefly so double-clicks or a second tab
+    // cannot create a second lead with a different client-generated key.
+    const fingerprint = JSON.stringify([input.name, input.phone, input.email, input.need, input.location, input.message]);
+    await sequelize.query('SELECT pg_advisory_xact_lock(hashtextextended($fingerprint, 0))', {
+      bind: { fingerprint }, transaction,
+    });
+    const byKey = await Lead.findOne({ where: { idempotency_key: idempotencyKey }, transaction, lock: transaction.LOCK.UPDATE });
+    if (byKey) return { id: byKey.id, created: false, status: byKey.engagement_status, initialEmailSent: Boolean(byKey.initial_email_sent_at), contact: { name: byKey.name, email: byKey.email } };
+    const recentDuplicate = await Lead.findOne({
+      where: {
+        name: input.name, phone: input.phone, email: input.email, need: input.need,
+        location: input.location, message: input.message, consent: true,
+        created_at: { [Op.gte]: new Date(Date.now() - 24 * 60 * 60 * 1000) },
+      },
+      order: [['created_at', 'DESC']], transaction, lock: transaction.LOCK.UPDATE,
+    });
+    if (recentDuplicate) {
+      await addActivity(recentDuplicate.id, 'duplicate_submission_ignored', 'A matching appointment submission was deduplicated.', transaction);
+      return { id: recentDuplicate.id, created: false, status: recentDuplicate.engagement_status, initialEmailSent: Boolean(recentDuplicate.initial_email_sent_at), contact: { name: recentDuplicate.name, email: recentDuplicate.email } };
+    }
+    const [lead, created] = await Lead.findOrCreate({
+      where: { idempotency_key: idempotencyKey },
+      defaults: { ...input, idempotency_key: idempotencyKey },
+      transaction,
+    });
+    if (!created) return { id: lead.id, created: false, status: lead.engagement_status, initialEmailSent: Boolean(lead.initial_email_sent_at), contact: { name: lead.name, email: lead.email } };
     await addActivity(lead.id, 'lead_created', 'Appointment request saved; consent recorded.', transaction);
-    return lead.id;
+    return { id: lead.id, created: true, status: lead.engagement_status, initialEmailSent: Boolean(lead.initial_email_sent_at), contact: { name: lead.name, email: lead.email } };
   });
 }
 
@@ -171,6 +202,21 @@ export async function markInitialEmailSent(leadId: string, emailId: string, mess
       'initial_email_sent', 
       'Initial email sent successfully; follow-up scheduled for 30 minutes later.', 
       transaction);
+  });
+}
+
+export async function claimInitialEmail(leadId: string) {
+  return sequelize.transaction(async (transaction) => {
+    const lead = await Lead.findByPk(leadId, { transaction, lock: transaction.LOCK.UPDATE });
+    if (!lead) return false;
+    const retryable = lead.engagement_status === 'initial_email_pending' ||
+      (lead.engagement_status === 'failed' && lead.follow_up_status === 'not_scheduled');
+    const staleSending = lead.engagement_status === 'initial_email_sending' &&
+      lead.updated_at.getTime() < Date.now() - 5 * 60 * 1000;
+    if (!retryable && !staleSending) return false;
+    await lead.update({ engagement_status: 'initial_email_sending' }, { transaction });
+    await addActivity(lead.id, 'initial_email_attempt_started', 'Initial confirmation email delivery attempt started.', transaction);
+    return true;
   });
 }
 

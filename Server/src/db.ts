@@ -33,4 +33,9 @@ export async function initializeDatabase() {
   await sequelize.authenticate();
   await import('./models/index.js');
   await sequelize.sync();
+  // Small additive migrations for databases created before idempotent submissions
+  // and retry counters were introduced.
+  await sequelize.query('ALTER TABLE leads ADD COLUMN IF NOT EXISTS idempotency_key VARCHAR(128) NULL');
+  await sequelize.query('ALTER TABLE leads ADD COLUMN IF NOT EXISTS follow_up_attempts INTEGER NOT NULL DEFAULT 0');
+  await sequelize.query('CREATE UNIQUE INDEX IF NOT EXISTS leads_idempotency_key_uq ON leads (idempotency_key) WHERE idempotency_key IS NOT NULL');
 }
