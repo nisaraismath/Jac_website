@@ -18,6 +18,7 @@ export function AppointmentForm({ initialService = '', onNotify }: AppointmentFo
   const [form, setForm] = useState<AppointmentFormData>({ ...appointmentInitialValues, need: initialService });
   const [errors, setErrors] = useState<Partial<Record<keyof AppointmentFormData, string>>>({});
   const [isSubmitting, setIsSubmitting] = useState(false);
+  const [submitError, setSubmitError] = useState('');
 
   useEffect(() => {
     if (initialService) setForm((current) => ({ ...current, need: initialService }));
@@ -27,8 +28,8 @@ export function AppointmentForm({ initialService = '', onNotify }: AppointmentFo
     const { name, value } = event.target;
     const nextValue = name === 'name'
       ? value
-          .replace(/[^\p{L}\p{M}\s]/gu, '')
-          .replace(/^(\s*)(\p{L})/u, (_match, spaces: string, letter: string) => `${spaces}${letter.toLocaleUpperCase()}`)
+        .replace(/[^\p{L}\p{M}\s]/gu, '')
+        .replace(/^(\s*)(\p{L})/u, (_match, spaces: string, letter: string) => `${spaces}${letter.toLocaleUpperCase()}`)
       : name === 'phone'
         ? normalizeUaePhone(value)
         : name === 'message'
@@ -36,6 +37,7 @@ export function AppointmentForm({ initialService = '', onNotify }: AppointmentFo
           : value;
     setForm((current) => ({ ...current, [name]: nextValue }));
     setErrors((current) => ({ ...current, [name as keyof AppointmentFormData]: undefined }));
+    setSubmitError('');
   };
 
   const submitAppointment = async (event: FormEvent<HTMLFormElement>) => {
@@ -56,6 +58,7 @@ export function AppointmentForm({ initialService = '', onNotify }: AppointmentFo
       return;
     }
     setErrors({});
+    setSubmitError('');
     setIsSubmitting(true);
     try {
       await apiRequest<{ leadId: string; message: string }>('/leads', {
@@ -67,7 +70,7 @@ export function AppointmentForm({ initialService = '', onNotify }: AppointmentFo
       setForm({ ...appointmentInitialValues, need: initialService });
     } catch (error) {
       const message = error instanceof Error ? error.message : 'We could not send your request. Please try again.';
-      setErrors({ message });
+      setSubmitError(message);
       onNotify(message);
     } finally {
       setIsSubmitting(false);
@@ -84,20 +87,39 @@ export function AppointmentForm({ initialService = '', onNotify }: AppointmentFo
             <div className="form-grid">
               <div className="form-field"><label htmlFor="appointment-name">Full name</label><TextField id="appointment-name" name="name" placeholder="Full name" value={form.name} onChange={updateTextField} error={Boolean(errors.name)} helperText={errors.name} required fullWidth size="small" slotProps={{ htmlInput: { maxLength: 100, autoComplete: 'name' } }} /></div>
               <div className="form-field"><label htmlFor="appointment-phone">Phone number</label><TextField id="appointment-phone" name="phone" type="tel" placeholder="+971" value={form.phone} onChange={updateTextField} error={Boolean(errors.phone)} helperText={errors.phone} required fullWidth size="small" slotProps={{ htmlInput: { inputMode: 'numeric', autoComplete: 'tel', maxLength: 14 } }} /></div>
-              <div className="form-field"><label htmlFor="appointment-need">What are you looking for?</label><TextField id="appointment-need" select name="need" value={form.need} error={Boolean(errors.need)} helperText={errors.need} onChange={(event) => { setForm((current) => ({ ...current, need: String(event.target.value) })); setErrors((current) => ({ ...current, need: undefined })); }} required fullWidth size="small" SelectProps={{ displayEmpty: true }}>
+              <div className="form-field"><span className="form-label" id="appointment-need-label">What are you looking for?</span><TextField id="appointment-need" select name="need" value={form.need} error={Boolean(errors.need)} helperText={errors.need} onChange={(event) => { setForm((current) => ({ ...current, need: String(event.target.value) })); setErrors((current) => ({ ...current, need: undefined })); }} required fullWidth size="small" SelectProps={{ displayEmpty: true, SelectDisplayProps: { 'aria-labelledby': 'appointment-need-label' } }}>
                 <MenuItem value="" disabled>Select an option</MenuItem>{appointmentServices.map((service) => <MenuItem value={service} key={service}>{service}</MenuItem>)}
               </TextField></div>
-              <div className="form-field"><label htmlFor="appointment-location">Preferred location</label><TextField id="appointment-location" select name="location" value={form.location} error={Boolean(errors.location)} helperText={errors.location} onChange={(event) => { setForm((current) => ({ ...current, location: String(event.target.value) })); setErrors((current) => ({ ...current, location: undefined })); }} required fullWidth size="small" SelectProps={{ displayEmpty: true }}>
+              <div className="form-field"><span className="form-label" id="appointment-location-label">Preferred location</span><TextField id="appointment-location" select name="location" value={form.location} error={Boolean(errors.location)} helperText={errors.location} onChange={(event) => { setForm((current) => ({ ...current, location: String(event.target.value) })); setErrors((current) => ({ ...current, location: undefined })); }} required fullWidth size="small" SelectProps={{ displayEmpty: true, SelectDisplayProps: { 'aria-labelledby': 'appointment-location-label' } }}>
                 <MenuItem value="" disabled>Select an option</MenuItem>{appointmentLocations.map((location) => <MenuItem value={location} key={location}>{location}</MenuItem>)}
               </TextField></div>
               <div className="form-field email-field"><label htmlFor="appointment-email">Email Address</label><TextField id="appointment-email" name="email" type="email" placeholder="you@example.com" value={form.email} onChange={updateTextField} error={Boolean(errors.email)} helperText={errors.email} required fullWidth size="small" slotProps={{ htmlInput: { autoComplete: 'email', maxLength: 254 } }} /></div>
-              <div className="form-field message-field"><label htmlFor="appointment-message">Message</label><TextField id="appointment-message" name="message" placeholder="Tell us how we can help" value={form.message} onChange={updateTextField} error={Boolean(errors.message)} helperText={errors.message} multiline minRows={2} fullWidth size="small" slotProps={{ htmlInput: { maxLength: 500 } }} /><span className="message-counter">{form.message.length}/500</span></div>
+              <div className="form-field message-field"><label htmlFor="appointment-message">Message</label><TextField id="appointment-message" name="message" placeholder="Tell us how we can help" value={form.message} onChange={updateTextField} multiline minRows={2} fullWidth size="small" slotProps={{ htmlInput: { maxLength: 500 } }} /><span className="message-counter">{form.message.length}/500</span></div>
             </div>
             <div className="consent-field">
-              <FormControlLabel control={<Checkbox checked={form.consent} onChange={(event) => { setForm((current) => ({ ...current, consent: event.target.checked })); setErrors((current) => ({ ...current, consent: undefined })); }} inputProps={{ 'aria-label': 'I consent to being contacted about this appointment request' }} />} label="I consent to Jumeirah American Clinic contacting me about this appointment request." />
+              <FormControlLabel
+                control={
+                  <Checkbox
+                    id="appointment-consent"
+                    checked={form.consent}
+                    onChange={(event) => {
+                      setForm((current) => ({
+                        ...current,
+                        consent: event.target.checked
+                      }));
+                      setErrors((current) => ({
+                        ...current,
+                        consent: undefined
+                      }));
+                    }}
+                  />
+                }
+                label="I consent to Jumeirah American Clinic contacting me about this appointment request."
+              />
               {errors.consent && <span className="consent-error" role="alert">{errors.consent}</span>}
             </div>
             <Button type="submit" disabled={isSubmitting} className="button button-tan submit-button">{isSubmitting ? 'Sending request…' : 'Request an Appointment'} {!isSubmitting && <ArrowForwardRoundedIcon />}</Button>
+            {submitError && <p className="submit-error" role="alert">{submitError}</p>}
           </form>
         </div>
         <div className="appointment-visual">

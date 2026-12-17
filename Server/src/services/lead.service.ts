@@ -33,6 +33,9 @@ export async function submitLead(untrustedInput: Partial<LeadInput>) {
   } catch (error) {
     const detail = error instanceof Error ? error.message : 'Email send failed.';
     await markInitialEmailFailed(leadId, detail);
+    // Keep provider/configuration details in the backend logs for local diagnosis;
+    // the API response remains safe to show to the patient.
+    console.error(`Initial appointment email failed for lead ${leadId}:`, detail);
     throw new HttpError(502, 'Your request was saved, but we could not send the email. Please contact the clinic or try again.');
   }
 }

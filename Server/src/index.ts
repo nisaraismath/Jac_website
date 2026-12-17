@@ -3,7 +3,7 @@ import app from './app.js';
 import { initializeDatabase } from './db.js';
 import { startFollowUpWorker } from './services/followUpWorker.service.js';
 
-const port = Number(process.env.PORT ?? 4000);
+const port = Number(process.env.PORT || 4000);
 
 async function startServer() {
   try {

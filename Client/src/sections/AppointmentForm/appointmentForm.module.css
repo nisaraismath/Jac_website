@@ -78,6 +78,19 @@
   line-height: 1.35;
 }
 
+.root :global(.form-field > .form-label) {
+  color: #151515;
+  font-size: var(--type-label);
+  line-height: 1.35;
+}
+
+.root :global(.submit-error) {
+  margin: 10px 0 0;
+  color: #a4261d;
+  font-size: var(--type-small);
+  line-height: 1.4;
+}
+
 .root :global(.appointment-form .MuiInputBase-root) {
   min-height: 40px;
   border-radius: 40px;
