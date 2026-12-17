@@ -22,7 +22,7 @@ src/
 
 1. Create a PostgreSQL database. Sequelize synchronizes the defined models at startup and creates any missing tables; the configured database user must have permission to create tables and indexes.
 2. Copy `.env.example` to `.env`, replace the sample PostgreSQL URL with your actual database credentials, then set a Resend API key, a verified sender domain, the Resend webhook signing secret, a public application URL, and a long dashboard API key. The server loads `Server/.env` regardless of its launch directory and exits with a configuration message if the database password is missing.
-3. Run both apps: from `Server`, run `npm install` and `npm run dev`; from `Client`, run `npm install` and `npm run dev`. The Vite config proxies `/api` to `http://localhost:4000` by default, so leave `VITE_API_URL` blank for local development. For a separately hosted API, set `VITE_API_URL` to the Express server origin and set `CLIENT_ORIGIN` on the server to the client origin.
+3. For local development, run both apps: from `Server`, run `npm install` and `npm run dev`; from `Client`, run `npm install` and `npm run dev`. Vite proxies `/api` to `http://localhost:4000` by default. For the Render + Vercel deployment steps and environment values, see [../DEPLOYMENT.md](../DEPLOYMENT.md).
 4. In Resend, configure an inbound receiving address and an `email.received` webhook at `https://<public-server>/api/webhooks/resend`.
 5. Open `/dashboard` in the client and enter `DASHBOARD_API_KEY` to view lead activity.
 

@@ -1,0 +1,23 @@
+services:
+  - type: web
+    name: jac-lead-api
+    runtime: node
+    rootDir: Server
+    buildCommand: npm ci && npm run build
+    startCommand: npm start
+    healthCheckPath: /api/health
+    envVars:
+      - key: DATABASE_URL
+        sync: false
+      - key: RESEND_API_KEY
+        sync: false
+      - key: RESEND_FROM
+        sync: false
+      - key: RESEND_WEBHOOK_SECRET
+        sync: false
+      - key: APP_PUBLIC_URL
+        sync: false
+      - key: CLIENT_ORIGIN
+        sync: false
+      - key: DASHBOARD_API_KEY
+        sync: false
