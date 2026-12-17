@@ -56,10 +56,6 @@ min-height: 48px; margin: 0 2px; color: #4d4d4a; font-size: var(--type-body); li
 display: flex; justify-content: center; margin-top: 36px;
 }
 
-.root :global(.specialist-controls) { display: flex; justify-content: flex-end; gap: 10px; margin-top: 18px; }
-.root :global(.specialist-controls .MuiIconButton-root) { width: 44px; height: 44px; color: var(--blue-text-surface); border: 1px solid var(--blue-text-surface); }
-.root :global(.specialist-controls .MuiIconButton-root:hover) { color: #fff; background: var(--blue-text-surface); }
-.root :global(.specialist-controls .MuiIconButton-root.Mui-disabled) { color: #9aaebd; border-color: #cbd6df; }
 .root :global(.doctor-grid:focus-visible) { outline: 3px solid #527ea2; outline-offset: 4px; }
 
 @media (max-width: 1100px) {
@@ -113,5 +109,4 @@ min-height: auto; font-size: var(--type-body); line-height: var(--line-copy);
 margin-top: 25px;
 }
 
-.root :global(.specialist-controls) { justify-content: flex-start; }
 }
