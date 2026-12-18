@@ -17,8 +17,8 @@ Configure these Render environment variables:
 | `RESEND_API_KEY` | Resend API key |
 | `RESEND_FROM` | Sender name/address on a verified Resend domain |
 | `RESEND_WEBHOOK_SECRET` | Signing secret for the Resend inbound webhook |
-| `APP_PUBLIC_URL` | Vercel site origin, e.g. `https://your-site.vercel.app` |
-| `CLIENT_ORIGIN` | Exact Vercel origin, e.g. `https://your-site.vercel.app` (no trailing slash); comma-separate any additional custom or preview origins |
+| `APP_PUBLIC_URL` | Vercel site origin, e.g. `https://jac-website-eight.vercel.app` |
+| `CLIENT_ORIGIN` | `https://jac-website-eight.vercel.app` (no trailing slash); comma-separate any additional custom or preview origins |
 | `DASHBOARD_API_KEY` | Long random dashboard access key |
 | `PGSSL` | Optional; set to `true` only if your PostgreSQL provider requires SSL |
 
