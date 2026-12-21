@@ -40,11 +40,9 @@ export async function submitLead(untrustedInput: Partial<LeadInput>, idempotency
     throw new HttpError(502, 'Your request is saved, but email delivery failed. Retry the same submission or contact the clinic.');
   }
 
+  let emailId: string;
   try {
-    const emailId = await sendInitialEmail({ id: leadId, ...saved.contact });
-    const messageId = await getSentEmailMessageId(emailId).catch(() => null);
-    await markInitialEmailSent(leadId, emailId, messageId);
-    return { leadId, duplicate: false };
+    emailId = await sendInitialEmail({ id: leadId, ...saved.contact });
   } catch (error) {
     const detail = error instanceof Error ? error.message : 'Email send failed.';
     await markInitialEmailFailed(leadId, detail);
@@ -53,4 +51,13 @@ export async function submitLead(untrustedInput: Partial<LeadInput>, idempotency
     console.error(`Initial appointment email failed for lead ${leadId}:`, detail);
     throw new HttpError(502, 'Your request was saved, but we could not send the email. Please retry the same submission or contact the clinic.');
   }
+
+  const messageId = await getSentEmailMessageId(emailId).catch(() => null);
+  try {
+    await markInitialEmailSent(leadId, emailId, messageId);
+  } catch (error) {
+    console.error(`Email accepted for lead ${leadId}, but saving its status failed:`, error);
+    throw new HttpError(503, 'Your request was saved, but its delivery status could not be recorded. Please contact the clinic.');
+  }
+  return { leadId, duplicate: false };
 }
