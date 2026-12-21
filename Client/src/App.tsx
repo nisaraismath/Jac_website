@@ -35,18 +35,20 @@ function App() {
   };
 
   return (
-    <main ref={appRef} id="top">
-      <NavBar onNavigate={scrollTo} />
-      <HeroBanner onNavigate={scrollTo} />
-      <Introduction onNavigate={scrollTo} />
-      <Services onChooseService={chooseService} onNotify={setToast} />
-      <HowWeCare onNavigate={scrollTo} onReadMore={() => setToast('This article will be available soon.')} />
-      <AppointmentForm initialService={selectedService} onNotify={setToast} />
+    <>
+      <main ref={appRef} id="top">
+        <NavBar onNavigate={scrollTo} />
+        <HeroBanner onNavigate={scrollTo} />
+        <Introduction onNavigate={scrollTo} />
+        <Services onChooseService={chooseService} onNotify={setToast} />
+        <HowWeCare onNavigate={scrollTo} onReadMore={() => setToast('This article will be available soon.')} />
+        <AppointmentForm initialService={selectedService} onNotify={setToast} />
+      </main>
       <Footer onNotify={setToast} />
       <Snackbar open={Boolean(toast)} autoHideDuration={6000} onClose={() => setToast('')} anchorOrigin={{ vertical: 'bottom', horizontal: 'center' }}>
         <Alert severity={/could not|failed|error/i.test(toast) ? 'error' : 'success'} variant="filled" onClose={() => setToast('')}>{toast}</Alert>
       </Snackbar>
-    </main>
+    </>
   );
 }
 
